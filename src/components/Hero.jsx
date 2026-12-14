@@ -156,7 +156,7 @@ const Hero = () => {
     <section
       id="hero"
       ref={heroSectionRef}
-      className="md:h-screen w-full h-[60vh] hero-section relative"
+      className="h-[100svh] min-h-[600px] md:h-screen md:min-h-0 w-full hero-section relative overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       aria-label="Vijay Singh — MERN Stack Developer Hero Section"
@@ -168,37 +168,37 @@ const Hero = () => {
           ref={imageRef}
           src="/hero-img.png"
           alt="Vijay Singh — MERN Stack Developer and Full-Stack Engineer from Haldwani, Uttarakhand"
-          className="w-[95vw] sm:w-[90vw] md:w-[85vw] lg:w-[80vw] xl:w-[75vw] max-w-350"
+          className="w-[175vw] sm:w-[130vw] max-w-none md:w-[85vw] lg:w-[80vw] xl:w-[75vw] md:max-w-350 object-contain object-bottom"
           loading="eager"
           fetchPriority="high"
           itemProp="image"
         />
       </div>
 
-      <div className="text-section absolute h-full w-full top-0 flex flex-col justify-between px-[3vw] py-[3vw] text-white">
-        <div className="upper-text flex w-full h-[80%] items-center justify-between">
+      <div className="text-section absolute h-full w-full top-0 flex flex-col justify-between px-5 py-7 md:px-[3vw] md:py-[3vw] text-white">
+        <div className="upper-text flex flex-col md:flex-row w-full md:h-[80%] items-start md:items-center justify-start md:justify-between gap-5 md:gap-0 pt-4 md:pt-0">
           <div className="upper-left flex flex-col items-start justify-center text-left">
-            <h2 ref={Heading1Ref} className="text-[1.4vw] font-medium text-white overflow-hidden"><span itemProp="name">Hey, I'm a</span></h2>
-            <h1 ref={Heading2Ref} className="text-[6vw] font-bold tracking-tighter leading-none text-white overflow-hidden">
+            <h2 ref={Heading1Ref} className="text-sm sm:text-base md:text-[1.4vw] font-medium text-white overflow-hidden"><span itemProp="name">Hey, I'm a</span></h2>
+            <h1 ref={Heading2Ref} className="text-5xl sm:text-6xl md:text-[6vw] font-bold tracking-tighter leading-none text-white overflow-hidden">
               <span className="inline-block overflow-hidden" itemProp="jobTitle"> MERN</span>
               <br />
               <span className="inline-block overflow-hidden">ENGINEER</span>
             </h1>
           </div>
 
-          <div className="upper-right w-[30%] flex flex-col items-start justify-center text-left">
-            <h3  className="text-[1.6vw] font-semibold leading-tight text-white overflow-hidden uppercase">
+          <div className="upper-right w-full md:w-[30%] flex flex-col items-start justify-center text-left">
+            <h3  className="text-lg sm:text-xl md:text-[1.6vw] font-semibold leading-tight text-white overflow-hidden uppercase">
               <span ref={Heading3Ref} className="inline-block overflow-hidden">Great products start</span>
               <br />
               <span ref={Heading4Ref} className="inline-block overflow-hidden">with solid systems.</span>
             </h3>
-            <p ref={textRef} className="text-[1vw] mt-[0.7vw] text-white/70 leading-snug overflow-hidden" itemProp="description">
+            <p ref={textRef} className="text-xs sm:text-sm md:text-[1vw] mt-2 md:mt-[0.7vw] text-white/70 leading-snug overflow-hidden" itemProp="description">
                Born to be a Developer.
             </p>
           </div>
         </div>
 
-        <div ref={bottomTextRef} className="bottom-text flex w-full justify-between items-end">
+        <div ref={bottomTextRef} className="bottom-text grid grid-cols-2 gap-y-3 gap-x-4 md:flex w-full md:justify-between md:items-end">
           {[
             { num: "#01", label: "Frontend" },
             { num: "#02", label: "Backend" },
@@ -206,8 +206,8 @@ const Hero = () => {
             { num: "#04", label: "Devops" },
           ].map((item) => (
             <div key={item.num} className="flex flex-col text-left">
-              <span className="bottom-num text-[1.1vw] font-bold text-white overflow-hidden inline-block">{item.num}</span>
-              <span className="bottom-label text-[1vw] text-white/80 overflow-hidden inline-block">{item.label}</span>
+              <span className="bottom-num text-xs sm:text-sm md:text-[1.1vw] font-bold text-white overflow-hidden inline-block">{item.num}</span>
+              <span className="bottom-label text-[11px] sm:text-xs md:text-[1vw] text-white/80 overflow-hidden inline-block">{item.label}</span>
             </div>
           ))}
         </div>
