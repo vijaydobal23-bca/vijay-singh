@@ -195,6 +195,25 @@ const TechMatrix = () => {
     e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
+  const handleCardMouseEnter = (e) => {
+    const card = e.currentTarget;
+    if (card.dataset.flipping === "1") return;
+    card.dataset.flipping = "1";
+    gsap.fromTo(
+      card,
+      { rotateY: 0 },
+      {
+        rotateY: 360,
+        duration: 1.5,
+        ease: "power2.inOut",
+        overwrite: "auto",
+        onComplete: () => {
+          delete card.dataset.flipping;
+        },
+      }
+    );
+  };
+
   return (
     <section
       id="tech-stack"
@@ -307,14 +326,15 @@ const TechMatrix = () => {
         {/* Domain Cards Grid */}
         <div
           ref={gridRef}
-          style={{ perspective: "1000px" }}
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"
+          style={{ perspective: "1400px" }}
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 auto-rows-fr gap-5"
         >
           {filteredCategories.map((category, idx) => (
             <article
               key={category.id}
+              onMouseEnter={handleCardMouseEnter}
               onMouseMove={handleCardMouseMove}
-              className="skill-domain-card group relative rounded-2xl bg-gradient-to-br from-[#8435C9] via-[#6B26AB] to-[#4F1A82] border border-purple-200/25 p-6 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_0_rgba(243,232,255,0.28),0_22px_50px_rgba(24,6,46,0.55)] hover:border-purple-200/50 hover:shadow-[inset_0_1px_0_rgba(243,232,255,0.4),0_24px_60px_rgba(144,62,214,0.42)] transition-[border-color,box-shadow] duration-300"
+              className="skill-domain-card h-full min-h-[290px] group relative rounded-2xl bg-gradient-to-br from-[#8435C9] via-[#6B26AB] to-[#4F1A82] border border-purple-200/25 p-6 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_0_rgba(243,232,255,0.28),0_22px_50px_rgba(24,6,46,0.55)] hover:border-purple-200/50 hover:shadow-[inset_0_1px_0_rgba(243,232,255,0.4),0_24px_60px_rgba(144,62,214,0.42)] transition-[border-color,box-shadow] duration-300"
             >
               {/* Tactile SVG grain texture */}
               <div

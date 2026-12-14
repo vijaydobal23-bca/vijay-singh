@@ -164,7 +164,7 @@ export const projectsData = [
     title: "Nexus Bank",
     subtitle: "Banking Microservices Platform",
     tag: "Distributed Systems & Cloud",
-    accent: "#FF8C42",
+    accent: "#E9D5FF",
     liveUrl: null,
     architectureFlow: [
       "API Gateway",
@@ -209,7 +209,7 @@ export const projectsData = [
     title: "Zarvis AI",
     subtitle: "Full-Stack AI Assistant",
     tag: "Agentic RAG & Multimodal AI",
-    accent: "#903ED6",
+    accent: "#D8B4FE",
     liveUrl: "https://zarvis-tawny.vercel.app",
     liveLabel: "zarvis-tawny.vercel.app",
     architectureFlow: [
@@ -253,7 +253,7 @@ export const projectsData = [
     title: "AltCo Store",
     subtitle: "Full-Stack MERN E-Commerce Platform",
     tag: "Full-Stack Commerce & Security",
-    accent: "#E8451F",
+    accent: "#F3E8FF",
     liveUrl: "https://altco-xzbl.vercel.app",
     liveLabel: "altco-xzbl.vercel.app",
     architectureFlow: [

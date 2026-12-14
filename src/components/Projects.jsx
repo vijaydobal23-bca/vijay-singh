@@ -12,6 +12,21 @@ const Projects = () => {
 
   useGSAP(
     () => {
+      gsap.fromTo(
+        ".projects-bg-veil",
+        { opacity: 1 },
+        {
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 85%",
+            end: "top 20%",
+            scrub: 1,
+          },
+        }
+      );
+
       const headingSplit = SplitText.create(".projects-title", {
         type: "chars",
       });
@@ -74,21 +89,26 @@ const Projects = () => {
     <section
       id="projects"
       ref={containerRef}
-      className="relative w-full bg-gradient-to-b from-[#0B0414] via-[#260D42] via-[20%] to-[#3D1669] text-white py-24 sm:py-32 px-4 sm:px-8 overflow-x-clip"
+      className="relative w-full bg-transparent text-white py-24 sm:py-32 px-4 sm:px-8 overflow-x-clip"
       aria-label="Featured Engineering Projects"
     >
-      <div className="mx-auto max-w-7xl">
+      {/* Smooth scroll fade from previous section's #0B0414 into the home radial background */}
+      <div
+        className="projects-bg-veil pointer-events-none absolute inset-0 bg-[#0B0414] z-0"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="projects-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <span className="inline-block text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D8B4FE] font-semibold mb-3">
+            <span className="inline-block text-xs sm:text-sm uppercase tracking-[0.22em] text-white/90 font-semibold mb-3">
               Selected Work
             </span>
-            <h2 className="projects-title font-antonio text-5xl sm:text-7xl md:text-8xl uppercase leading-[0.95] tracking-tight text-purple-50 overflow-hidden">
+            <h2 className="projects-title font-antonio text-5xl sm:text-7xl md:text-8xl uppercase leading-[0.95] tracking-tight text-white overflow-hidden">
               Featured Projects
             </h2>
           </div>
-          <p className="max-w-md text-sm sm:text-base text-purple-100/75 leading-relaxed">
+          <p className="max-w-md text-sm sm:text-base text-white/85 leading-relaxed">
             Production-grade distributed banking microservices, autonomous RAG
             AI assistants, and hardened full-stack MERN commerce platforms.
           </p>
@@ -103,7 +123,7 @@ const Projects = () => {
                 top: `${56 + idx * 18}px`,
                 zIndex: idx + 1,
               }}
-              className="project-card sticky will-change-transform rounded-3xl bg-gradient-to-br from-[#230B3D] via-[#17072B] to-[#0E031A] border border-purple-300/20 p-6 sm:p-10 shadow-[0_24px_80px_rgba(12,3,24,0.7)] overflow-hidden"
+              className="project-card sticky will-change-transform lg:min-h-[580px] flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#8D3CD4]/85 via-[#6E26AB]/85 to-[#4E187F]/90 backdrop-blur-2xl border border-purple-200/35 p-6 sm:p-10 overflow-hidden"
             >
               {/* Subtle corner glow */}
               <div
@@ -145,8 +165,7 @@ const Projects = () => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-2.5 rounded-full text-sm font-semibold text-[#1A0805] transition-transform hover:scale-105"
-                    style={{ backgroundColor: project.accent }}
+                    className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-[#2E0B52] hover:bg-purple-100 shadow-[0_6px_24px_rgba(18,4,34,0.28)] transition-all hover:scale-105"
                   >
                     <span>Live Demo · {project.liveLabel}</span>
                     <span aria-hidden="true">↗</span>
@@ -210,12 +229,12 @@ const Projects = () => {
                     {project.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="rounded-xl bg-black/30 border border-white/10 p-4"
+                        className="rounded-xl bg-black/15 border border-white/20 p-4"
                       >
-                        <div className="text-[11px] uppercase tracking-wider text-white/50">
+                        <div className="text-[11px] uppercase tracking-wider text-white/70">
                           {metric.label}
                         </div>
-                        <div className="mt-1 text-sm sm:text-base font-semibold text-[#faeade]">
+                        <div className="mt-1 text-sm sm:text-base font-semibold text-white">
                           {metric.value}
                         </div>
                       </div>
@@ -223,14 +242,14 @@ const Projects = () => {
                   </div>
 
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-white/50 mb-3">
+                    <p className="text-xs uppercase tracking-widest text-white/70 mb-3">
                       Technologies Used
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="text-xs px-2.5 py-1 rounded-md bg-white/[0.06] text-white/85 border border-white/10"
+                          className="text-xs px-2.5 py-1 rounded-md bg-black/15 text-white border border-white/20"
                         >
                           {tech}
                         </span>

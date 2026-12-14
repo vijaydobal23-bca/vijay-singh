@@ -31,9 +31,11 @@ const Home = () => {
       <MessageSection />
       <Skills />
       <TechMatrix />
-      <Projects />
-      <ExperienceEducation />
-      <Footer />
+      <div className="bg-[#852518] relative overflow-x-clip">
+        <Projects />
+        <ExperienceEducation />
+        <Footer />
+      </div>
     </>
   )
 }

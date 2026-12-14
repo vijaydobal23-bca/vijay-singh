@@ -48,16 +48,16 @@ const ExperienceEducation = () => {
     <section
       id="experience"
       ref={containerRef}
-      className="relative w-full bg-gradient-to-b from-[#3D1669] via-[#2B0E4D] to-[#4A1A7D] text-white py-24 sm:py-32 px-4 sm:px-8 overflow-hidden"
+      className="relative w-full bg-transparent text-white py-24 sm:py-32 px-4 sm:px-8 overflow-hidden"
       aria-label="Experience, Education, and Certifications"
     >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mb-16">
-          <span className="inline-block text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D8B4FE] font-semibold mb-3">
+          <span className="inline-block text-xs sm:text-sm uppercase tracking-[0.22em] text-[#faeade]/90 font-semibold mb-3">
             Journey &amp; Credentials
           </span>
-          <h2 className="font-antonio text-5xl sm:text-7xl md:text-8xl uppercase leading-[0.95] tracking-tight text-purple-50">
+          <h2 className="font-antonio text-5xl sm:text-7xl md:text-8xl uppercase leading-[0.95] tracking-tight text-white">
             Experience &amp; Education
           </h2>
         </div>
@@ -66,12 +66,12 @@ const ExperienceEducation = () => {
         <div className="timeline-track relative pl-6 sm:pl-10 space-y-10">
           {/* Background vertical line */}
           <div
-            className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] bg-purple-300/15"
+            className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] bg-white/25"
             aria-hidden="true"
           />
           {/* Animated scrubbed progress line */}
           <div
-            className="timeline-progress absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#E9D5FF] via-[#C084FC] to-[#903ED6]"
+            className="timeline-progress absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#FF8C42] via-[#faeade] to-white"
             aria-hidden="true"
           />
 
@@ -79,22 +79,22 @@ const ExperienceEducation = () => {
           {experienceData.map((exp) => (
             <article
               key={`${exp.company}-${exp.role}`}
-              className="exp-card relative rounded-3xl bg-[#18072B]/85 border border-purple-300/20 p-6 sm:p-8"
+              className="exp-card relative rounded-3xl bg-black/20 backdrop-blur-xl border border-white/20 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(26,8,5,0.35)]"
             >
               <span
-                className="absolute -left-[22px] sm:-left-[34px] top-8 h-4 w-4 rounded-full bg-[#C084FC] ring-4 ring-[#2B0E4D]"
+                className="absolute -left-[22px] sm:-left-[34px] top-8 h-4 w-4 rounded-full bg-white ring-4 ring-[#C22A1A]/75"
                 aria-hidden="true"
               />
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-[#D8B4FE] font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-[#FF8C42] font-semibold">
                     Work Experience · {exp.project}
                   </span>
-                  <h3 className="font-antonio text-3xl sm:text-4xl uppercase text-purple-50 mt-1">
+                  <h3 className="font-antonio text-3xl sm:text-4xl uppercase text-[#faeade] mt-1">
                     {exp.role} — {exp.company}
                   </h3>
                 </div>
-                <span className="self-start sm:self-auto text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#903ED6]/25 text-purple-200 border border-purple-400/35">
+                <span className="self-start sm:self-auto text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#FF8C42]/20 text-[#faeade] border border-[#FF8C42]/45">
                   {exp.duration}
                 </span>
               </div>
@@ -103,10 +103,10 @@ const ExperienceEducation = () => {
                 {exp.bullets.map((bullet, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-sm sm:text-base text-purple-100/80 leading-relaxed"
+                    className="flex items-start gap-3 text-sm sm:text-base text-white/85 leading-relaxed"
                   >
                     <span
-                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[#C084FC] shrink-0"
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[#FF8C42] shrink-0"
                       aria-hidden="true"
                     />
                     <span>{bullet}</span>
@@ -121,54 +121,54 @@ const ExperienceEducation = () => {
             {educationData.map((edu) => (
               <article
                 key={edu.degree}
-                className="exp-card relative rounded-3xl bg-[#18072B]/85 border border-purple-300/20 p-6 sm:p-8 flex flex-col justify-between"
+                className="exp-card relative rounded-3xl bg-black/20 backdrop-blur-xl border border-white/20 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(26,8,5,0.35)] flex flex-col justify-between"
               >
                 <span
-                  className="absolute -left-[22px] sm:-left-[34px] top-8 h-4 w-4 rounded-full bg-[#903ED6] ring-4 ring-[#2B0E4D]"
+                  className="absolute -left-[22px] sm:-left-[34px] top-8 h-4 w-4 rounded-full bg-white ring-4 ring-[#C22A1A]/75"
                   aria-hidden="true"
                 />
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-[#D8B4FE] font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-[#FF8C42] font-semibold">
                     Education
                   </span>
-                  <h3 className="font-antonio text-3xl sm:text-4xl uppercase text-purple-50 mt-2">
+                  <h3 className="font-antonio text-3xl sm:text-4xl uppercase text-[#faeade] mt-2">
                     {edu.degree}
                   </h3>
-                  <p className="text-base text-purple-100/80 mt-2">
+                  <p className="text-base text-white/85 mt-2">
                     {edu.institution}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-purple-300/15 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-sm text-purple-100/70">{edu.period}</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#903ED6]/25 text-purple-100 text-sm font-semibold border border-purple-300/25">
+                <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-sm text-white/75">{edu.period}</span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-white/15 text-[#faeade] text-sm font-semibold border border-white/25">
                     {edu.score}
                   </span>
                 </div>
               </article>
             ))}
 
-            <article className="exp-card relative rounded-3xl bg-[#18072B]/85 border border-purple-300/20 p-6 sm:p-8">
+            <article className="exp-card relative rounded-3xl bg-black/20 backdrop-blur-xl border border-white/20 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(26,8,5,0.35)]">
               <span
-                className="lg:hidden absolute -left-[22px] sm:-left-[34px] top-8 h-4 w-4 rounded-full bg-[#C084FC] ring-4 ring-[#2B0E4D]"
+                className="lg:hidden absolute -left-[22px] sm:-left-[34px] top-8 h-4 w-4 rounded-full bg-white ring-4 ring-[#C22A1A]/75"
                 aria-hidden="true"
               />
-              <span className="text-xs uppercase tracking-widest text-[#D8B4FE] font-semibold">
+              <span className="text-xs uppercase tracking-widest text-[#FF8C42] font-semibold">
                 Certifications &amp; Training
               </span>
               <div className="mt-4 space-y-5">
                 {certificationsData.map((cert) => (
                   <div
                     key={cert.title}
-                    className="rounded-2xl bg-[#270C45]/60 border border-purple-300/15 p-4"
+                    className="rounded-2xl bg-black/20 border border-white/15 p-4"
                   >
-                    <h3 className="font-semibold text-base sm:text-lg text-purple-50">
+                    <h3 className="font-semibold text-base sm:text-lg text-[#faeade]">
                       {cert.title}
                     </h3>
-                    <p className="text-xs uppercase tracking-wider text-[#C084FC] mt-1">
+                    <p className="text-xs uppercase tracking-wider text-[#FF8C42] mt-1">
                       {cert.issuer}
                     </p>
-                    <p className="text-sm text-purple-100/75 mt-1.5">{cert.detail}</p>
+                    <p className="text-sm text-white/80 mt-1.5">{cert.detail}</p>
                   </div>
                 ))}
               </div>
