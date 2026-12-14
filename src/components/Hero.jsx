@@ -60,7 +60,7 @@ const Hero = () => {
       }, 0.3) // runs with image
       .from(splitedHeading3.lines, {
         opacity: 0,
-        y: 30,
+        y: 60,
         rotate:-15,
         duration: 1.5,
         ease: "expo.inOut",
@@ -186,7 +186,7 @@ const Hero = () => {
           </div>
 
           <div className="upper-right w-[30%] flex flex-col items-start justify-center text-left">
-            <h3  className="text-[1.6vw] font-semibold leading-tight text-white overflow-hidden">
+            <h3  className="text-[1.6vw] font-semibold leading-tight text-white overflow-hidden uppercase">
               <span ref={Heading3Ref} className="inline-block overflow-hidden">Great products start</span>
               <br />
               <span ref={Heading4Ref} className="inline-block overflow-hidden">with solid systems.</span>

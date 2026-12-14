@@ -1,6 +1,10 @@
 
 @import 'tailwindcss';
 
+@theme {
+  --font-antonio: "Antonio", sans-serif;
+}
+
 
 .hero-section{
   background: radial-gradient(
@@ -12,4 +16,8 @@
   #5A1810 80%,
   #1A0805 100%
 );
+}
+
+.paragraph-line {
+  overflow: hidden;
 }
