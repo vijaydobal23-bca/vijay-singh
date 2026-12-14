@@ -10,6 +10,7 @@ const Hero = () => {
   const Heading1Ref = useRef(null);
   const Heading2Ref = useRef(null);
   const Heading3Ref = useRef(null);
+  const Heading4Ref = useRef(null);
   const textRef = useRef(null);
   const bottomTextRef = useRef(null);
 
@@ -19,8 +20,11 @@ const Hero = () => {
   useGSAP(() => {
     const splitedHeading1 = new SplitText(Heading1Ref.current, { type: "chars" });
     const splitedHeading2 = new SplitText(Heading2Ref.current, { type: "words" });
-    const splitedHeading3 = new SplitText(Heading3Ref.current, { type: "chars" });
+    const splitedHeading3 = new SplitText(Heading3Ref.current, { type: "lines" });
+     const splittedHeading4 = new SplitText(Heading4Ref.current, { type: "lines" });
     const splitedText = new SplitText(textRef.current, { type: "words" });
+
+
 
     const heroTl = gsap.timeline();
 
@@ -46,16 +50,23 @@ const Hero = () => {
         duration: 1,
         ease: "power2.out",
       }, 0.3) // runs with image
-      .from(splitedHeading3.chars, {
+      .from(splitedHeading3.lines, {
         opacity: 0,
         y: 30,
-        stagger: { each: 0.05, from: "start" },
-        duration: 0.3,
+        rotate:-15,
+        duration: 1.5,
         ease: "expo.inOut",
-      }, 0.3) // parallel with heading1
+      }, "-0.3").from(splittedHeading4.lines,{
+         opacity: 0,
+        y: 60,
+        rotate:-15,
+        duration: 1.5,
+        ease: "expo.inOut",
+
+      },"0.3") // parallel with heading1
       .from(splitedText.words, {
         opacity: 0,
-        y: 30,
+        y: 60,
         stagger: { each: 0.1, from: "start" },
         duration: 0.5,
         ease: "power2.out",
@@ -158,13 +169,13 @@ const Hero = () => {
           </div>
 
           <div className="upper-right w-[30%] flex flex-col items-start justify-center text-left">
-            <h3 ref={Heading3Ref} className="text-[1.6vw] font-semibold leading-tight text-white overflow-hidden">
-              <span className="inline-block overflow-hidden">Great products start</span>
+            <h3  className="text-[1.6vw] font-semibold leading-tight text-white overflow-hidden">
+              <span ref={Heading3Ref} className="inline-block overflow-hidden">Great products start</span>
               <br />
-              <span className="inline-block overflow-hidden">with solid systems.</span>
+              <span ref={Heading4Ref} className="inline-block overflow-hidden">with solid systems.</span>
             </h3>
             <p ref={textRef} className="text-[1vw] mt-[0.7vw] text-white/70 leading-snug overflow-hidden" itemProp="description">
-              from localhost to deployment, Born to be a Developer.
+               Born to be a Developer.
             </p>
           </div>
         </div>
