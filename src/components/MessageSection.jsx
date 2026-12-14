@@ -1,5 +1,5 @@
 import { useGSAP } from "@gsap/react";
-import React, { useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -89,6 +89,7 @@ const MessageSection = () => {
 
   return (
     <section
+      id="about"
       ref={containerRef}
       className="message-content min-h-screen w-full bg-[#5A1810] text-[#faeade] overflow-hidden relative flex items-center justify-center"
       aria-label="Engineering philosophy and full-stack focus"

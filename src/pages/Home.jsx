@@ -1,8 +1,11 @@
-import React from 'react'
 import { Helmet } from 'react-helmet-async'
 import Hero from '../components/Hero'
 import MessageSection from '../components/MessageSection'
 import Skills from '../components/Skills'
+import TechMatrix from '../components/TechMatrix'
+import Projects from '../components/Projects'
+import ExperienceEducation from '../components/ExperienceEducation'
+import Footer from '../components/Footer'
 
 const Home = () => {
   return (
@@ -27,6 +30,10 @@ const Home = () => {
       <Hero />
       <MessageSection />
       <Skills />
+      <TechMatrix />
+      <Projects />
+      <ExperienceEducation />
+      <Footer />
     </>
   )
 }

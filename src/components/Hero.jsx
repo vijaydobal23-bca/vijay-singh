@@ -154,6 +154,7 @@ const Hero = () => {
 
   return (
     <section
+      id="hero"
       ref={heroSectionRef}
       className="md:h-screen w-full h-[60vh] hero-section relative"
       onMouseMove={handleMouseMove}
