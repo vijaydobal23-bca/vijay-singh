@@ -21,10 +21,18 @@ const Hero = () => {
     const splitedHeading1 = new SplitText(Heading1Ref.current, { type: "chars" });
     const splitedHeading2 = new SplitText(Heading2Ref.current, { type: "words" });
     const splitedHeading3 = new SplitText(Heading3Ref.current, { type: "lines" });
-     const splittedHeading4 = new SplitText(Heading4Ref.current, { type: "lines" });
+    const splittedHeading4 = new SplitText(Heading4Ref.current, { type: "lines" });
     const splitedText = new SplitText(textRef.current, { type: "words" });
 
+    const bottomItems = bottomTextRef.current.querySelectorAll(".bottom-num, .bottom-label");
+    const bottomSplits = [];
+    const bottomChars = [];
 
+    bottomItems.forEach((el) => {
+      const split = new SplitText(el, { type: "chars" });
+      bottomSplits.push(split);
+      bottomChars.push(...split.chars);
+    });
 
     const heroTl = gsap.timeline();
 
@@ -70,13 +78,22 @@ const Hero = () => {
         stagger: { each: 0.1, from: "start" },
         duration: 0.5,
         ease: "power2.out",
-      }, "-=0.5"); 
+      }, "-=0.5")
+      .from(bottomWords, {
+        opacity: 0,
+        y: 60,
+        stagger: { each: 0.12, from: "start" },
+        duration: 0.5,
+        ease: "power2.out",
+      }, 0.8);
 
     return () => {
       splitedHeading1.revert();
       splitedHeading2.revert();
       splitedHeading3.revert();
+      splittedHeading4.revert();
       splitedText.revert();
+      bottomSplits.forEach((split) => split.revert());
     };
   });
   
@@ -150,7 +167,7 @@ const Hero = () => {
           ref={imageRef}
           src="/hero-img.png"
           alt="Vijay Singh — MERN Stack Developer and Full-Stack Engineer from Haldwani, Uttarakhand"
-          className="w-[95vw] sm:w-[90vw] md:w-[85vw] lg:w-[80vw] xl:w-[75vw] max-w-[1400px]"
+          className="w-[95vw] sm:w-[90vw] md:w-[85vw] lg:w-[80vw] xl:w-[75vw] max-w-350"
           loading="eager"
           fetchPriority="high"
           itemProp="image"
@@ -188,8 +205,8 @@ const Hero = () => {
             { num: "#04", label: "Devops" },
           ].map((item) => (
             <div key={item.num} className="flex flex-col text-left">
-              <span className="text-[1.1vw] font-bold text-white">{item.num}</span>
-              <span className="text-[1vw] text-white/80">{item.label}</span>
+              <span className="bottom-num text-[1.1vw] font-bold text-white overflow-hidden inline-block">{item.num}</span>
+              <span className="bottom-label text-[1vw] text-white/80 overflow-hidden inline-block">{item.label}</span>
             </div>
           ))}
         </div>
