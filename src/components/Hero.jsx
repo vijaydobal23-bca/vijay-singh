@@ -79,12 +79,12 @@ const Hero = () => {
         duration: 0.5,
         ease: "power2.out",
       }, "-=0.5")
-      .from(bottomWords, {
+      .from(bottomChars, {
         opacity: 0,
-        y: 60,
-        stagger: { each: 0.12, from: "start" },
-        duration: 0.5,
-        ease: "power2.out",
+        y: 40,
+        stagger: { each: 0.04, from: "start" },
+        duration: 0.85,
+        ease: "expo.inOut",
       }, 0.8);
 
     return () => {
@@ -199,8 +199,8 @@ const Hero = () => {
 
         <div ref={bottomTextRef} className="bottom-text flex w-full justify-between items-end">
           {[
-            { num: "#01", label: "Frontend Development" },
-            { num: "#02", label: "Backend Architecture" },
+            { num: "#01", label: "Frontend" },
+            { num: "#02", label: "Backend" },
             { num: "#03", label: "Generative AI" },
             { num: "#04", label: "Devops" },
           ].map((item) => (
