@@ -3,12 +3,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { useLenis } from "lenis/react";
 import { profileData } from "../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const Footer = () => {
   const footerRef = useRef(null);
+  const lenis = useLenis();
 
   useGSAP(
     () => {
@@ -36,7 +38,11 @@ const Footer = () => {
   );
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
