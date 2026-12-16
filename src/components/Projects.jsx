@@ -43,14 +43,10 @@ const Projects = () => {
         },
       });
 
-      const cardsContainer = containerRef.current.querySelector(
-        ".projects-cards-stack"
-      );
-      const cardPins = gsap.utils.toArray(".project-card-pin");
+      const cards = gsap.utils.toArray(".project-card");
 
-      cardPins.forEach((cardPin, index) => {
-        const card = cardPin.querySelector(".project-card");
-        const nodes = cardPin.querySelectorAll(".arch-node");
+      cards.forEach((card, index) => {
+        const nodes = card.querySelectorAll(".arch-node");
         if (nodes.length) {
           gsap.from(nodes, {
             y: 16,
@@ -59,30 +55,20 @@ const Projects = () => {
             duration: 0.45,
             ease: "power2.out",
             scrollTrigger: {
-              trigger: cardPin,
+              trigger: card,
               start: "top 75%",
             },
           });
         }
 
-        if (index === cardPins.length - 1) return;
-
-        ScrollTrigger.create({
-          trigger: cardPin,
-          start: () => `top ${56 + index * 18}px`,
-          endTrigger: cardsContainer,
-          end: () => `bottom ${56 + index * 18 + cardPin.offsetHeight}px`,
-          pin: true,
-          pinSpacing: false,
-          invalidateOnRefresh: true,
-        });
+        if (index === cards.length - 1) return;
 
         gsap.to(card, {
           scale: 0.86,
           opacity: 0.25,
           ease: "none",
           scrollTrigger: {
-            trigger: cardPins[index + 1],
+            trigger: cards[index + 1],
             start: "top 78%",
             end: "top 38%",
             scrub: true,
@@ -129,16 +115,16 @@ const Projects = () => {
         </div>
 
         {/* Project Cards */}
-        <div className="projects-cards-stack space-y-24 sm:space-y-36 pb-12">
+        <div className="space-y-24 sm:space-y-36 pb-12">
           {projectsData.map((project, idx) => (
-            <div
+            <article
               key={project.num}
-              style={{ zIndex: idx + 1 }}
-              className="project-card-pin relative"
+              style={{
+                top: `${56 + idx * 18}px`,
+                zIndex: idx + 1,
+              }}
+              className="project-card sticky will-change-transform lg:min-h-[580px] flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#8D3CD4]/85 via-[#6E26AB]/85 to-[#4E187F]/90 backdrop-blur-2xl border border-purple-200/35 p-6 sm:p-10 overflow-hidden"
             >
-              <article
-                className="project-card will-change-transform lg:min-h-[580px] flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#8D3CD4]/85 via-[#6E26AB]/85 to-[#4E187F]/90 backdrop-blur-2xl border border-purple-200/35 p-6 sm:p-10 overflow-hidden"
-              >
               {/* Subtle corner glow */}
               <div
                 className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full blur-3xl opacity-20"
@@ -272,8 +258,7 @@ const Projects = () => {
                   </div>
                 </div>
               </div>
-              </article>
-            </div>
+            </article>
           ))}
         </div>
       </div>

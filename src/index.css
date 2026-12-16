@@ -6,6 +6,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   background-color: #852518;
   color: #ffffff;
 }
